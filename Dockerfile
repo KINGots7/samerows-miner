@@ -21,7 +21,7 @@ WORKDIR /app
 
 # Optional extra miner file (e.g. fast_miner.py). Copied into /app if present.
 COPY . /tmp/extra/
-RUN if [ -f /tmp/extra/fast_miner.py ]; then cp /tmp/extra/fast_miner.py /app/fast_miner.py; fi \
+RUN for f in fast_miner.py railway_compare.py; do if [ -f /tmp/extra/$f ]; then cp /tmp/extra/$f /app/$f; fi; done \
  && rm -rf /tmp/extra
 
 EXPOSE 8091
